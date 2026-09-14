@@ -1,8 +1,6 @@
 # J
 
-你好，我是 J，做 LLM 应用和量化研究。
-
-*Building LLM applications and quantitative research tooling — Python, TypeScript, a bit of C++.*
+你好，我是 J
 
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" alt="Python" />
@@ -50,7 +48,7 @@
 | [base-conversion](https://github.com/xiaomaozjj666/base-conversion) | 进制转换工具与算法时间复杂度演示，C++ / Python / JavaScript 三语言实现；已合并至 programming-exercises |
 | [code-practice](https://github.com/xiaomaozjj666/code-practice) | 多语言（Python / JS / C / C++）练习项目骨架，含工程化模板与 CI；已合并至 programming-exercises |
 
-另有 3 个私有仓库（微信 AI 机器人、个人知识库、比赛用服务机器人），暂不公开。
+另有 3 个私有仓库（微信 AI 机器人、个人知识库、服务机器人），暂不公开。
 
 ## 联系
 
