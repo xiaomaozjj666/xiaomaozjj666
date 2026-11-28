@@ -40,17 +40,17 @@
 
 ### 1. [stock-research-system](https://github.com/xiaomaozjj666/stock-research-system) — A 股全栈投研平台
 
-多路专家并行研判 + 仲裁闭环、因子研究与防过拟合评估、模拟盘与每日异动聚合，支持生产单端口托管与 Windows 原生桌面程序。
+多路专家并行研判 + 仲裁闭环、真实 A 股策略回测与防过拟合审计、A 股规则模拟盘与每日异动聚合，支持生产单端口托管与 Windows 原生桌面程序。
 
-| 深度研究报告总览 | 「今日」异动与观点变化聚合页 |
+| 深度研究报告总览（8 专家研判 + 消息情绪） | 量化回测实战（600519 双线权益曲线与审计） |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/xiaomaozjj666/stock-research-system/main/docs/screenshots/report-overview.png" alt="股票深度研究报告" width="100%" /> | <img src="https://raw.githubusercontent.com/xiaomaozjj666/stock-research-system/main/docs/screenshots/today-dashboard.png" alt="今日聚合页" width="100%" /> |
+| <img src="https://raw.githubusercontent.com/xiaomaozjj666/stock-research-system/main/docs/screenshots/report-overview.png" alt="股票深度研究报告" width="100%" /> | <img src="https://raw.githubusercontent.com/xiaomaozjj666/stock-research-system/main/docs/screenshots/quant-backtest.png" alt="量化回测实战" width="100%" /> |
 
 ### 2. [data-analysis-agent](https://github.com/xiaomaozjj666/data-analysis-agent) — LLM 数据分析工作台
 
-从数据清洗、20 万行密度聚合图表到**有据经营简报核验**（单次字节快照独立复算 + Ed25519 哈希链账本与零信任证据包），并提供 MCP 数据面开放给其他 Agent。
+从数据清洗、20 万行服务端密度聚合视图到**有据经营简报核验**（原始明细独立复算 + Ed25519 哈希链账本与零信任证据包），并提供 MCP 数据面开放给其他 Agent。
 
-| 20 万行大数据分析工作台 | 有据经营简报核验（独立复算与存证） |
+| 20 万行大数据分析工作台（密度网格与分组对比） | 有据经营简报核验（原表复算捕获 -442 笔差额） |
 | :---: | :---: |
 | <img src="https://raw.githubusercontent.com/xiaomaozjj666/data-analysis-agent/main/docs/screenshots/overview-light.png" alt="数据分析工作台" width="100%" /> | <img src="https://raw.githubusercontent.com/xiaomaozjj666/data-analysis-agent/main/docs/screenshots/sales-audit-light.png" alt="经营简报核验" width="100%" /> |
 
@@ -58,23 +58,23 @@
 
 默认只读探索仓库源码并交叉核验行级代码证据，内置 5 类交互分析图表与批量仓库分析队列；支持本地隔离 worktree 红绿补丁验证与显式确认 PR。
 
-| 调查轨迹与结构化报告 | 批量分析 · 进度跟踪与单任务报告 |
+| 只读调查轨迹、5/5 报告能力与根因证据链 | 批量分析队列 · 实时进度与单任务内联报告 |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/xiaomaozjj666/issue-agent/main/docs/screenshots/report-dark.png" alt="Issue Agent 报告" width="100%" /> | <img src="https://raw.githubusercontent.com/xiaomaozjj666/issue-agent/main/docs/screenshots/batch-dark.png" alt="Issue Agent 批量分析" width="100%" /> |
+| <img src="https://raw.githubusercontent.com/xiaomaozjj666/issue-agent/main/docs/screenshots/report-dark.png" alt="Issue Agent 报告与调查轨迹" width="100%" /> | <img src="https://raw.githubusercontent.com/xiaomaozjj666/issue-agent/main/docs/screenshots/batch-dark.png" alt="Issue Agent 批量分析" width="100%" /> |
 
-### 4. [web-crawler](https://github.com/xiaomaozjj666/web-crawler) — 隐身采集库与 JS 逆向工作台
+### 4. [web-crawler](https://github.com/xiaomaozjj666/web-crawler) — 隐身采集库与本地工作台
 
-面向开发者的隐身采集、自适应选择器、回调式 Spider、JS 逆向 Agent 与验证码识别工具集；默认开启 SSRF 防护与 DNS 钉扎，支持 MCP 与本地原生桌面控制台。
+面向开发者的隐身采集、自适应选择器、回调式 Spider、离线归档验收、CSS/XPath 规则校验、验证码识别与 JS 逆向工具集；默认开启 SSRF 防护与 DNS 钉扎，支持 MCP 与本地原生桌面控制台。
 
-| 网页采集双栏控制台 | JS 逆向 Agent · Hook 捕获与轨迹 |
+| 网页采集双栏控制台（多页抓取与实时运行日志） | 离线验收、页面提取与 CSS 字段规则实时验证 |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/xiaomaozjj666/web-crawler/master/docs/screenshots/ui-console.png" alt="Web Crawler 控制台" width="100%" /> | <img src="https://raw.githubusercontent.com/xiaomaozjj666/web-crawler/master/docs/screenshots/ui-reverse.png" alt="JS 逆向 Agent" width="100%" /> |
+| <img src="https://raw.githubusercontent.com/xiaomaozjj666/web-crawler/master/docs/screenshots/ui-console.png" alt="Web Crawler 控制台与实时日志" width="100%" /> | <img src="https://raw.githubusercontent.com/xiaomaozjj666/web-crawler/master/docs/screenshots/ui-history.png" alt="离线验收与 CSS 字段规则验证" width="100%" /> |
 
 ### 5. [relay-audit](https://github.com/xiaomaozjj666/relay-audit) & [programming-exercises](https://github.com/xiaomaozjj666/programming-exercises)
 
 `relay-audit` 面向 OpenAI 兼容中转站提供四态判定、对抗门禁与历史报告台；`programming-exercises` 提供四语言八题四件套学习体系与三语算法实测。
 
-| Relay Audit v2.3.8 审计报告 | programming-exercises 八题四件套学习闭环 |
+| Relay Audit v2.3.8 审计报告（身份替换与可疑模型检出） | programming-exercises 八题四件套学习闭环 |
 | :---: | :---: |
 | <img src="https://raw.githubusercontent.com/xiaomaozjj666/relay-audit/master/docs/screenshots/report-sample.png" alt="Relay Audit 报告" width="100%" /> | <img src="https://raw.githubusercontent.com/xiaomaozjj666/programming-exercises/main/docs/learning-workflow.svg" alt="八题四件套学习闭环" width="100%" /> |
 
