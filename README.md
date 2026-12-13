@@ -87,14 +87,102 @@
 
 ## 开源项目总览
 
-| 项目 | 定位与核心能力 | 质量基线与交付形态 | CI |
-|---|---|---|---|
-| **[stock-research-system](https://github.com/xiaomaozjj666/stock-research-system)** | A 股全栈投研平台：多专家研判（多空证据计分卡与反转触发条件）、「今日」异动聚合、因子研究与声明式 `program.md` 自动研究闭环（预注册防前视与封存盲测）、外部金融频道信源接入、QuantStats Tearsheet 与块自助蒙特卡洛稳健性评级、Walk-Forward/PSR/DSR/CSCV 防过拟合回测、A 股精确分位涨跌停与双边过户费模拟盘、Webhook SSRF 防护、同构报告 Lint 与视觉门禁、SQLite 历史与 MCP | `4174` 单测 · `25` E2E · 行覆盖 `94.7%` · Web / 原生桌面应用 | [![CI](https://github.com/xiaomaozjj666/stock-research-system/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaomaozjj666/stock-research-system/actions/workflows/ci.yml) |
-| **[data-analysis-agent](https://github.com/xiaomaozjj666/data-analysis-agent)**<br /><sub>[在线演示 jjz68.cn ↗](https://jjz68.cn)</sub> | LLM 数据分析工作台：Plan-and-Execute + ReAct、结构感知工具输出压缩与多表 Schema/指标血缘图谱、即时列画像直方图、交互式只读 SQL 探索器、图表点击追问与智能建议、零依赖图表 HTML 自检与像素差防裁切门禁、沙箱 `Fix:` 自愈（二级求值 AST 加固与资源收口）、有据经营简报核验（Ed25519 账本）、MCP 数据面、Plotly + ECharts 双引擎 | `2219` 后端 + `590` 前端测试 · Live Demo / CLI / MCP / Docker / 原生桌面应用 | [![CI](https://github.com/xiaomaozjj666/data-analysis-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaomaozjj666/data-analysis-agent/actions/workflows/ci.yml) |
-| **[issue-agent](https://github.com/xiaomaozjj666/issue-agent)** | GitHub Issue 根因分析智能体：有界只读工具循环（跨文件符号调用图 + 结构感知输出压缩 + 覆盖率账本）、三态反证核验（`confirmed`/`needs_validation`/`rejected`）、确定性证据与 PatchAudit `Fix:` 自愈门禁、植入 Bug A/B 基准与携证据 PR、离线 HTML 自检与防裁切 E2E、5 类交互图表、批量分析、红绿补丁验证、导入白名单与安全姿态告警 | `830` 测试 · `26` Playwright E2E · CLI / Docker / 原生桌面应用 | [![CI](https://github.com/xiaomaozjj666/issue-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaomaozjj666/issue-agent/actions/workflows/ci.yml) |
-| **[web-crawler](https://github.com/xiaomaozjj666/web-crawler)** | Scrapling 风格隐身爬虫库（PyPI `stealth-web-crawler`）：自适应选择器、TLS 指纹隐身、JS 渲染、封禁感知 SessionPool 与 AIMD 并发 Spider、统一 `channels` 站点适配器（雪球/公告/V2EX/B 站/GitHub/RSS）与 `doctor` 健康巡检、结构感知 AI 输出压缩、`fit_markdown`、`/v1/scrape` 与 `/v1/map`、JS 逆向与验证码、MCP、全入口 SSRF 防护与流式硬限额 | `4631` 测试 · 在线文档站 · PyPI / CLI / MCP / 原生桌面应用 | [![CI](https://github.com/xiaomaozjj666/web-crawler/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaomaozjj666/web-crawler/actions/workflows/ci.yml) |
-| **[relay-audit](https://github.com/xiaomaozjj666/relay-audit)** | OpenAI 兼容中转 API 安全与质量审计（PyPI `relay-audit`）：流式分块遥测（TTFT/TPOT/ITL 与假流式检测）、多轮上游路由漂移/静默回退与配额池网关指纹探针、严格 `json_schema`/工具调用/双向 System Prompt 与缓存校验、四态判定与 26 项对抗门禁、82 项规则 `Fix:` 修复指引与离线 HTML `check-html` 自检、哈希链证据包 v2（verdict 单一真源与递归脱敏）、多端点对比矩阵 | `793` 测试 · PyPI / CLI / 历史报告台 / 原生桌面应用 | [![CI](https://github.com/xiaomaozjj666/relay-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaomaozjj666/relay-audit/actions/workflows/ci.yml) |
-| **[programming-exercises](https://github.com/xiaomaozjj666/programming-exercises)** | 多语言编程练习与基准：C / C++17 / JS / Python 八题四件套（题面 · 三级提示 · stub · 合约测试 · 进度追踪）、三语一致进制转换器、项目骨架与三语基准 | `174` 核心断言 + `92` 学习体系测试 · 纯标准库零依赖 | [![CI](https://github.com/xiaomaozjj666/programming-exercises/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaomaozjj666/programming-exercises/actions/workflows/ci.yml) |
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="22%">项目 &amp; CI</th>
+      <th align="left" width="54%">定位与核心能力</th>
+      <th align="left" width="24%">质量基线与交付形态</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td valign="top" width="22%">
+        <a href="https://github.com/xiaomaozjj666/stock-research-system"><strong>stock-research-system</strong></a><br /><br />
+        <a href="https://github.com/xiaomaozjj666/stock-research-system/actions/workflows/ci.yml"><img src="https://github.com/xiaomaozjj666/stock-research-system/actions/workflows/ci.yml/badge.svg" alt="stock-research-system CI" height="20" /></a>
+      </td>
+      <td valign="top" width="54%">
+        A 股全栈投研平台：多专家研判（多空证据计分卡与反转触发条件）、「今日」异动聚合、因子研究与声明式 <code>program.md</code> 自动研究闭环（预注册防前视与封存盲测）、外部金融频道信源接入、QuantStats Tearsheet 与块自助蒙特卡洛稳健性评级、Walk-Forward/PSR/DSR/CSCV 防过拟合回测、A 股精确分位涨跌停与双边过户费模拟盘、Webhook SSRF 防护、同构报告 Lint 与视觉门禁、SQLite 历史与 MCP
+      </td>
+      <td valign="top" width="24%">
+        <code>4174</code> 单测 · <code>25</code> E2E<br />
+        行覆盖 <code>94.7%</code><br />
+        Web · 原生桌面应用
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" width="22%">
+        <a href="https://github.com/xiaomaozjj666/data-analysis-agent"><strong>data-analysis-agent</strong></a><br />
+        <sub><a href="https://jjz68.cn">在线演示 jjz68.cn ↗</a></sub><br /><br />
+        <a href="https://github.com/xiaomaozjj666/data-analysis-agent/actions/workflows/ci.yml"><img src="https://github.com/xiaomaozjj666/data-analysis-agent/actions/workflows/ci.yml/badge.svg" alt="data-analysis-agent CI" height="20" /></a>
+      </td>
+      <td valign="top" width="54%">
+        LLM 数据分析工作台：Plan-and-Execute + ReAct、结构感知工具输出压缩与多表 Schema/指标血缘图谱、即时列画像直方图、交互式只读 SQL 探索器、图表点击追问与智能建议、零依赖图表 HTML 自检与像素差防裁切门禁、沙箱 <code>Fix:</code> 自愈（二级求值 AST 加固与资源收口）、有据经营简报核验（Ed25519 账本）、MCP 数据面、Plotly + ECharts 双引擎
+      </td>
+      <td valign="top" width="24%">
+        <code>2219</code> 后端 + <code>590</code> 前端测试<br />
+        Live Demo · CLI · MCP<br />
+        Docker · 原生桌面应用
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" width="22%">
+        <a href="https://github.com/xiaomaozjj666/issue-agent"><strong>issue-agent</strong></a><br /><br />
+        <a href="https://github.com/xiaomaozjj666/issue-agent/actions/workflows/ci.yml"><img src="https://github.com/xiaomaozjj666/issue-agent/actions/workflows/ci.yml/badge.svg" alt="issue-agent CI" height="20" /></a>
+      </td>
+      <td valign="top" width="54%">
+        GitHub Issue 根因分析智能体：有界只读工具循环（跨文件符号调用图 + 结构感知输出压缩 + 覆盖率账本）、三态反证核验（<code>confirmed</code>/<code>needs_validation</code>/<code>rejected</code>）、确定性证据与 PatchAudit <code>Fix:</code> 自愈门禁、植入 Bug A/B 基准与携证据 PR、离线 HTML 自检与防裁切 E2E、5 类交互图表、批量分析、红绿补丁验证、导入白名单与安全姿态告警
+      </td>
+      <td valign="top" width="24%">
+        <code>830</code> 测试<br />
+        <code>26</code> Playwright E2E<br />
+        CLI · Docker · 原生桌面应用
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" width="22%">
+        <a href="https://github.com/xiaomaozjj666/web-crawler"><strong>web-crawler</strong></a><br /><br />
+        <a href="https://github.com/xiaomaozjj666/web-crawler/actions/workflows/ci.yml"><img src="https://github.com/xiaomaozjj666/web-crawler/actions/workflows/ci.yml/badge.svg" alt="web-crawler CI" height="20" /></a>
+      </td>
+      <td valign="top" width="54%">
+        Scrapling 风格隐身爬虫库（PyPI <code>stealth-web-crawler</code>）：自适应选择器、TLS 指纹隐身、JS 渲染、封禁感知 SessionPool 与 AIMD 并发 Spider、统一 <code>channels</code> 站点适配器（雪球/公告/V2EX/B 站/GitHub/RSS）与 <code>doctor</code> 健康巡检、结构感知 AI 输出压缩、<code>fit_markdown</code>、<code>/v1/scrape</code> 与 <code>/v1/map</code>、JS 逆向与验证码、MCP、全入口 SSRF 防护与流式硬限额
+      </td>
+      <td valign="top" width="24%">
+        <code>4631</code> 测试 · 在线文档站<br />
+        PyPI · CLI · MCP<br />
+        原生桌面应用
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" width="22%">
+        <a href="https://github.com/xiaomaozjj666/relay-audit"><strong>relay-audit</strong></a><br /><br />
+        <a href="https://github.com/xiaomaozjj666/relay-audit/actions/workflows/ci.yml"><img src="https://github.com/xiaomaozjj666/relay-audit/actions/workflows/ci.yml/badge.svg" alt="relay-audit CI" height="20" /></a>
+      </td>
+      <td valign="top" width="54%">
+        OpenAI 兼容中转 API 安全与质量审计（PyPI <code>relay-audit</code>）：流式分块遥测（TTFT/TPOT/ITL 与假流式检测）、多轮上游路由漂移/静默回退与配额池网关指纹探针、严格 <code>json_schema</code>/工具调用/双向 System Prompt 与缓存校验、四态判定与 26 项对抗门禁、82 项规则 <code>Fix:</code> 修复指引与离线 HTML <code>check-html</code> 自检、哈希链证据包 v2（verdict 单一真源与递归脱敏）、多端点对比矩阵
+      </td>
+      <td valign="top" width="24%">
+        <code>793</code> 测试 · PyPI<br />
+        CLI · 历史报告台<br />
+        原生桌面应用
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" width="22%">
+        <a href="https://github.com/xiaomaozjj666/programming-exercises"><strong>programming-exercises</strong></a><br /><br />
+        <a href="https://github.com/xiaomaozjj666/programming-exercises/actions/workflows/ci.yml"><img src="https://github.com/xiaomaozjj666/programming-exercises/actions/workflows/ci.yml/badge.svg" alt="programming-exercises CI" height="20" /></a>
+      </td>
+      <td valign="top" width="54%">
+        多语言编程练习与基准：C / C++17 / JS / Python 八题四件套（题面 · 三级提示 · stub · 合约测试 · 进度追踪）、三语一致进制转换器、项目骨架与三语基准
+      </td>
+      <td valign="top" width="24%">
+        <code>174</code> 核心断言<br />
+        <code>92</code> 学习体系测试<br />
+        纯标准库零依赖
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 <!-- Animated Wave Divider -->
 <picture>
