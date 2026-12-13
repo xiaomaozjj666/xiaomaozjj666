@@ -10,6 +10,7 @@ on:
     paths:
       - ".github/workflows/profile-3d.yml"
       - "conf/github-profile-3d-contrib.json"
+      - "scripts/polish_3d_contrib.py"
 
 permissions:
   contents: write
@@ -30,11 +31,22 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: conf/github-profile-3d-contrib.json
 
+      - name: Polish language breakdown & typography in 3D SVGs
+        run: |
+          python3 scripts/polish_3d_contrib.py \
+            profile-3d-contrib/profile-3d-dark.svg \
+            profile-3d-contrib/profile-3d-light.svg
+
       - name: Verify generated 3D SVG artifacts
         run: |
           ls -lh profile-3d-contrib/profile-3d-light.svg profile-3d-contrib/profile-3d-dark.svg
           test -s profile-3d-contrib/profile-3d-light.svg
           test -s profile-3d-contrib/profile-3d-dark.svg
+          python3 -c "import xml.etree.ElementTree as ET, sys; [ET.parse(p) for p in sys.argv[1:]]" \
+            profile-3d-contrib/profile-3d-dark.svg \
+            profile-3d-contrib/profile-3d-light.svg
+          grep -q 'id="editorial-languages"' profile-3d-contrib/profile-3d-dark.svg
+          grep -q 'id="editorial-languages"' profile-3d-contrib/profile-3d-light.svg
 
       - name: Push 3D SVGs to output-3d-contrib branch
         uses: crazy-max/ghaction-github-pages@v4
