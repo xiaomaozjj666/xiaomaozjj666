@@ -19,19 +19,20 @@ from xml.etree import ElementTree as ET
 WIDTH = 1200
 HEIGHT = 340
 
-# 3D wave manifold sampling parameters (balanced for silky 60fps & lean <145 KB SVGs)
+# 3D wave manifold sampling parameters (balanced for silky 60fps & lean <165 KB SVGs)
 NUM_RIBBONS = 24       # Depth-sorted perspective ribbons (back to front)
 NUM_SAMPLES = 20       # Smooth control points per ribbon
-NUM_PHASES = 8         # Distinct phase keyframes across 0..2pi (+ exact loop closure)
-LOOP_DUR = "11s"       # Full silky period
+NUM_PHASES = 10        # Distinct phase keyframes across 0..2pi (+ exact loop closure)
+LOOP_DUR = "11s"       # Full silky period (sub-harmonics at 5.5s = LOOP_DUR / 2)
+SUB_DUR = "5.5s"
 
 # Camera & perspective projection parameters
 CAM_YAW = -0.34        # Gentle architectural oblique turn
-CAM_PITCH = 0.56       # Elevated perspective viewing angle
-FOCAL = 770.0
-CAM_DIST = 4.65
+CAM_PITCH = 0.54       # Elevated perspective viewing angle showing richer vertical relief
+FOCAL = 775.0
+CAM_DIST = 4.62
 ORIGIN_X = 808.0       # Anchor the 3D sculptural relief cleanly right of typography
-ORIGIN_Y = 186.0
+ORIGIN_Y = 188.0
 
 
 @dataclass(frozen=True)
@@ -45,10 +46,16 @@ class Theme:
     accent: str
     accent_bright: str
     accent_soft: str
+    echo_stroke: str
+    packet_stroke: str
+    reticle_core: str
+    reticle_cross: str
     ribbon_back: tuple[int, int, int]
     ribbon_mid: tuple[int, int, int]
     ribbon_front: tuple[int, int, int]
     ribbon_peak_tint: tuple[int, int, int]
+    ribbon_opacity_back: float
+    ribbon_opacity_front: float
     occlusion_opacity: float
     grid_opacity: float
     veil_top_alpha: float
@@ -61,35 +68,47 @@ DARK_THEME = Theme(
     ink_secondary="#c9d1d9",
     ink_muted="#8b949e",
     ink_faint="#484f58",
-    accent="#e3b341",
-    accent_bright="#f7d774",
-    accent_soft="#9e7622",
-    ribbon_back=(48, 56, 68),
-    ribbon_mid=(118, 130, 144),
-    ribbon_front=(222, 230, 239),
-    ribbon_peak_tint=(227, 179, 65),
-    occlusion_opacity=0.92,
-    grid_opacity=0.20,
+    accent="#58a6ff",
+    accent_bright="#79c0ff",
+    accent_soft="#264f78",
+    echo_stroke="#a5d6ff",
+    packet_stroke="#f0f6fc",
+    reticle_core="#f0f6fc",
+    reticle_cross="#e6edf3",
+    ribbon_back=(27, 35, 48),       # #1b2330 deep slate
+    ribbon_mid=(59, 75, 97),        # #3b4b61 cool steel
+    ribbon_front=(201, 216, 235),   # #c9d8eb pearl silver
+    ribbon_peak_tint=(121, 192, 255),  # #79c0ff glacier crest highlight
+    ribbon_opacity_back=0.52,
+    ribbon_opacity_front=0.95,
+    occlusion_opacity=0.94,
+    grid_opacity=0.22,
     veil_top_alpha=0.055,
 )
 
 LIGHT_THEME = Theme(
     name="light",
     bg="#ffffff",
-    ink_primary="#111827",
-    ink_secondary="#374151",
-    ink_muted="#6b7280",
-    ink_faint="#9ca3af",
-    accent="#b45309",
-    accent_bright="#d97706",
-    accent_soft="#d6a36b",
-    ribbon_back=(209, 213, 219),
-    ribbon_mid=(118, 126, 138),
-    ribbon_front=(24, 30, 40),
-    ribbon_peak_tint=(180, 83, 9),
-    occlusion_opacity=0.93,
+    ink_primary="#1f2328",
+    ink_secondary="#3b434d",
+    ink_muted="#57606a",
+    ink_faint="#8c959f",
+    accent="#0969da",
+    accent_bright="#1f6feb",
+    accent_soft="#80b6f5",
+    echo_stroke="#54aeff",
+    packet_stroke="#0550ae",
+    reticle_core="#1f2328",
+    reticle_cross="#1f2328",
+    ribbon_back=(230, 236, 242),    # #e6ecf2 cool mist
+    ribbon_mid=(159, 176, 196),     # #9fb0c4 cool slate
+    ribbon_front=(36, 41, 47),      # #24292f architectural graphite ink
+    ribbon_peak_tint=(9, 105, 218), # #0969da cobalt ink reflection
+    ribbon_opacity_back=0.62,
+    ribbon_opacity_front=0.94,
+    occlusion_opacity=0.94,
     grid_opacity=0.22,
-    veil_top_alpha=0.04,
+    veil_top_alpha=0.042,
 )
 
 
@@ -128,13 +147,13 @@ def surface_height(u: float, v: float, phi: float) -> float:
     envelope = 0.24 + 0.76 * env_u * (0.35 + 0.65 * env_v)
 
     # Multi-harmonic travelling silk wave (strictly 2*pi-periodic in phi)
-    w1 = 0.35 * math.sin(1.85 * u - 1.25 * v - phi)
-    w2 = 0.17 * math.cos(3.15 * u + 1.65 * v - 2.0 * phi)
-    w3 = 0.11 * math.sin(1.20 * u + 2.45 * v + phi)
+    w1 = 0.42 * math.sin(1.85 * u - 1.25 * v - phi)
+    w2 = 0.21 * math.cos(3.15 * u + 1.65 * v - 2.0 * phi)
+    w3 = 0.13 * math.sin(1.20 * u + 2.45 * v + phi)
 
     # Sculptural central ridge
     r2 = (u - 0.14) ** 2 + 1.35 * (v - 0.04) ** 2
-    ridge = 0.31 * math.exp(-0.85 * r2) * (1.0 + 0.18 * math.cos(phi - 0.8 * u))
+    ridge = 0.36 * math.exp(-0.85 * r2) * (1.0 + 0.20 * math.cos(phi - 0.8 * u))
 
     return (w1 + w2 + w3) * envelope + ridge
 
@@ -145,7 +164,7 @@ def signal_point(
     """Exact 3D position (u, v, h) on a living alpha-signal filament."""
     v = v_base + 0.16 * math.sin(1.4 * u - phi + phase_lag)
     h_surf = surface_height(u, v, phi)
-    pulse = 0.045 * math.sin(4.2 * u - 2.0 * phi + phase_lag) * math.exp(
+    pulse = 0.052 * math.sin(4.2 * u - 2.0 * phi + phase_lag) * math.exp(
         -0.25 * ((u - 0.20) ** 2)
     )
     return v, h_surf, h_surf + elevation_offset + pulse
@@ -208,7 +227,7 @@ def build_ribbon_keyframes(
         for j in range(NUM_SAMPLES):
             u = lerp(u_min, u_max, j / (NUM_SAMPLES - 1))
             h = surface_height(u, v, phi)
-            sx, sy, _ = project_3d(u * 1.72, h * 1.02, v * 1.58)
+            sx, sy, _ = project_3d(u * 1.72, h * 1.12, v * 1.58)
             pts.append((sx, sy))
         frames.append(points_to_smooth_q_path(pts, close_bottom=HEIGHT + 65))
     frames.append(frames[0])
@@ -231,7 +250,7 @@ def build_signal_keyframes(
         for j in range(samples):
             u = lerp(u_min, u_max, j / (samples - 1))
             v, _, h_sig = signal_point(u, v_base, elevation_offset, phase_lag, phi)
-            sx, sy, _ = project_3d(u * 1.72, h_sig * 1.02, v * 1.58)
+            sx, sy, _ = project_3d(u * 1.72, h_sig * 1.12, v * 1.58)
             pts.append((sx, sy))
         frames.append(points_to_smooth_q_path(pts, close_bottom=None))
     frames.append(frames[0])
@@ -258,8 +277,8 @@ def build_tracking_node_keyframes(
         v, h_surf, h_sig = signal_point(u, v_base, elevation_offset, phase_lag, phi)
         h_base = h_surf - 0.36
 
-        nx, ny, _ = project_3d(u * 1.72, h_sig * 1.02, v * 1.58)
-        bx, by, _ = project_3d(u * 1.72, h_base * 1.02, v * 1.58)
+        nx, ny, _ = project_3d(u * 1.72, h_sig * 1.12, v * 1.58)
+        bx, by, _ = project_3d(u * 1.72, h_base * 1.12, v * 1.58)
 
         node_vals.append(f"{fmt(nx)} {fmt(ny)}")
         shadow_vals.append(f"{fmt(bx)} {fmt(by)}")
@@ -285,19 +304,21 @@ def render_svg(theme: Theme) -> str:
         t_depth = idx / (NUM_RIBBONS - 1)
         v = lerp(-1.02, 1.02, t_depth)
 
-        if t_depth < 0.55:
-            base_rgb = lerp_rgb(theme.ribbon_back, theme.ribbon_mid, t_depth / 0.55)
+        if t_depth < 0.52:
+            base_rgb = lerp_rgb(theme.ribbon_back, theme.ribbon_mid, t_depth / 0.52)
         else:
             base_rgb = lerp_rgb(
-                theme.ribbon_mid, theme.ribbon_front, (t_depth - 0.55) / 0.45
+                theme.ribbon_mid, theme.ribbon_front, (t_depth - 0.52) / 0.48
             )
 
         crest_proximity = math.exp(-((v - 0.14) ** 2) / 0.085)
-        final_rgb = lerp_rgb(base_rgb, theme.ribbon_peak_tint, 0.25 * crest_proximity)
+        final_rgb = lerp_rgb(base_rgb, theme.ribbon_peak_tint, 0.28 * crest_proximity)
         stroke_color = rgb_hex(final_rgb)
 
-        stroke_width = lerp(0.55, 1.30, t_depth ** 1.15)
-        stroke_opacity = lerp(0.22, 0.88, t_depth ** 0.85)
+        stroke_width = lerp(0.50, 1.50, t_depth ** 1.25)
+        stroke_opacity = lerp(
+            theme.ribbon_opacity_back, theme.ribbon_opacity_front, t_depth ** 0.85
+        )
 
         init_d, anim_d = build_ribbon_keyframes(v)
 
@@ -311,10 +332,10 @@ def render_svg(theme: Theme) -> str:
 
     # Primary & secondary 3D alpha-signal filaments weaving above the crest
     sig_main_init, sig_main_anim = build_signal_keyframes(
-        v_base=0.14, elevation_offset=0.11, phase_lag=0.0
+        v_base=0.14, elevation_offset=0.12, phase_lag=0.0
     )
     sig_echo_init, sig_echo_anim = build_signal_keyframes(
-        v_base=0.22, elevation_offset=0.05, phase_lag=1.15
+        v_base=0.22, elevation_offset=0.055, phase_lag=1.15
     )
 
     # Primary precision orbital reticle (locked onto primary filament)
@@ -327,7 +348,7 @@ def render_svg(theme: Theme) -> str:
         shadow_vals,
     ) = build_tracking_node_keyframes(
         v_base=0.14,
-        elevation_offset=0.11,
+        elevation_offset=0.12,
         phase_lag=0.0,
         u_center=0.24,
         u_amp=0.68,
@@ -345,7 +366,7 @@ def render_svg(theme: Theme) -> str:
         _,
     ) = build_tracking_node_keyframes(
         v_base=0.22,
-        elevation_offset=0.05,
+        elevation_offset=0.055,
         phase_lag=1.15,
         u_center=0.32,
         u_amp=0.60,
@@ -386,8 +407,8 @@ def render_svg(theme: Theme) -> str:
     </linearGradient>
     <linearGradient id="field-fade-y" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0.00" stop-color="#000000"/>
-      <stop offset="0.09" stop-color="#ffffff"/>
-      <stop offset="0.88" stop-color="#ffffff"/>
+      <stop offset="0.08" stop-color="#ffffff"/>
+      <stop offset="0.89" stop-color="#ffffff"/>
       <stop offset="1.00" stop-color="#000000"/>
     </linearGradient>
     <mask id="manifold-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="{WIDTH}" height="{HEIGHT}">
@@ -397,9 +418,9 @@ def render_svg(theme: Theme) -> str:
       <rect x="0" y="0" width="{WIDTH}" height="{HEIGHT}" fill="url(#field-fade-y)"/>
     </mask>
 
-    <!-- Restrained warm zenith aura behind the 3D sculptural peak -->
-    <radialGradient id="peak-aura" cx="71%" cy="47%" r="35%">
-      <stop offset="0%" stop-color="{theme.accent}" stop-opacity="{theme.veil_top_alpha * 2.2:.3f}"/>
+    <!-- Restrained cool glacier zenith aura behind the 3D sculptural peak -->
+    <radialGradient id="peak-aura" cx="71%" cy="47%" r="36%">
+      <stop offset="0%" stop-color="{theme.accent}" stop-opacity="{theme.veil_top_alpha * 2.1:.3f}"/>
       <stop offset="55%" stop-color="{theme.accent}" stop-opacity="{theme.veil_top_alpha * 0.45:.3f}"/>
       <stop offset="100%" stop-color="{theme.bg}" stop-opacity="0"/>
     </radialGradient>
@@ -422,7 +443,7 @@ def render_svg(theme: Theme) -> str:
 
     <!-- Crisp restrained glow solely for the living signal filament -->
     <filter id="signal-glow" x="-10%" y="-30%" width="120%" height="160%">
-      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -449,7 +470,7 @@ def render_svg(theme: Theme) -> str:
 {chr(10).join(crosshairs)}
   </g>
 
-  <!-- Subtle warm zenith aura behind the 3D relief -->
+  <!-- Subtle cool glacier zenith aura behind the 3D relief -->
   <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#peak-aura)"/>
 
   <!-- 3D Perspective-Projected Parametric Silk Manifold (24 occluded depth layers) -->
@@ -457,14 +478,21 @@ def render_svg(theme: Theme) -> str:
     <g id="silk-manifold" mask="url(#manifold-mask)">
 {chr(10).join(ribbon_elements)}
 
-      <!-- Secondary phase-lagged harmonic filament -->
-      <path d="{sig_echo_init}" fill="none" stroke="{theme.accent}" stroke-width="0.9" stroke-opacity="0.34" stroke-linecap="round">
+      <!-- Secondary phase-lagged echo harmonic filament -->
+      <path d="{sig_echo_init}" fill="none" stroke="{theme.echo_stroke}" stroke-width="0.95" stroke-opacity="0.38" stroke-linecap="round">
         <animate attributeName="d" values="{sig_echo_anim}" dur="{LOOP_DUR}" repeatCount="indefinite"/>
       </path>
 
-      <!-- Primary 3D alpha-signal filament riding the wave crest -->
-      <path d="{sig_main_init}" fill="none" stroke="url(#signal-grad)" stroke-width="1.9" stroke-linecap="round" filter="url(#signal-glow)">
+      <!-- Primary 3D glacier-ice / cobalt-ink alpha-signal filament riding the wave crest -->
+      <path d="{sig_main_init}" fill="none" stroke="url(#signal-grad)" stroke-width="1.95" stroke-linecap="round" filter="url(#signal-glow)">
         <animate attributeName="d" values="{sig_main_anim}" dur="{LOOP_DUR}" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Silky travelling optical light-packet gliding along the primary filament (exact 5.5s harmonic) -->
+      <path d="{sig_main_init}" fill="none" stroke="{theme.packet_stroke}" stroke-width="2.35" stroke-linecap="round" pathLength="100" stroke-dasharray="11 109" stroke-dashoffset="11" filter="url(#signal-glow)">
+        <animate attributeName="d" values="{sig_main_anim}" dur="{LOOP_DUR}" repeatCount="indefinite"/>
+        <animate attributeName="stroke-dashoffset" values="11;-109" dur="{SUB_DUR}" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values="0;0.90;1;0.90;0" keyTimes="0;0.14;0.5;0.86;1" dur="{SUB_DUR}" repeatCount="indefinite"/>
       </path>
 
       <!-- Architectural vertical plumb line from tracking node to reference datum -->
@@ -480,18 +508,18 @@ def render_svg(theme: Theme) -> str:
 
       <!-- Secondary harmonic node mathematically locked onto echo filament -->
       <g transform="{node2_init}">
-        <circle r="2.2" fill="{theme.accent}" fill-opacity="0.72"/>
+        <circle r="2.2" fill="{theme.echo_stroke}" fill-opacity="0.78"/>
         <animateTransform attributeName="transform" type="translate" values="{node2_vals}" dur="{LOOP_DUR}" repeatCount="indefinite"/>
       </g>
 
       <!-- Primary precision orbital reticle tracking the live 3D crest -->
       <g transform="{node_init}">
-        <circle r="11" fill="none" stroke="{theme.accent}" stroke-width="0.65" stroke-opacity="0.32">
-          <animate attributeName="r" values="8.5;13.5;8.5" dur="4s" repeatCount="indefinite"/>
-          <animate attributeName="stroke-opacity" values="0.45;0.14;0.45" dur="4s" repeatCount="indefinite"/>
+        <circle r="11" fill="none" stroke="{theme.accent_bright}" stroke-width="0.7" stroke-opacity="0.34">
+          <animate attributeName="r" values="8.5;13.5;8.5" dur="{SUB_DUR}" repeatCount="indefinite"/>
+          <animate attributeName="stroke-opacity" values="0.48;0.14;0.48" dur="{SUB_DUR}" repeatCount="indefinite"/>
         </circle>
-        <path d="M-7 0H-3.5M3.5 0H7M0 -7V-3.5M0 3.5V7" stroke="{theme.accent_bright}" stroke-width="0.8" stroke-opacity="0.78"/>
-        <circle r="2.7" fill="{theme.accent_bright}" filter="url(#signal-glow)"/>
+        <path d="M-7 0H-3.5M3.5 0H7M0 -7V-3.5M0 3.5V7" stroke="{theme.reticle_cross}" stroke-width="0.85" stroke-opacity="0.82"/>
+        <circle r="2.7" fill="{theme.reticle_core}" filter="url(#signal-glow)"/>
         <animateTransform attributeName="transform" type="translate" values="{node_vals}" dur="{LOOP_DUR}" repeatCount="indefinite"/>
       </g>
     </g>
@@ -516,7 +544,7 @@ def render_svg(theme: Theme) -> str:
     <line x1="52" y1="193" x2="98" y2="193" stroke="{theme.accent}" stroke-width="1.4"/>
     <g clip-path="url(#rule-clip)">
       <rect x="-40" y="192" width="76" height="2" fill="url(#rule-glint)">
-        <animate attributeName="x" values="20;425;425" keyTimes="0;0.55;1" dur="5.5s" repeatCount="indefinite"/>
+        <animate attributeName="x" values="20;425;425" keyTimes="0;0.55;1" dur="{SUB_DUR}" repeatCount="indefinite"/>
       </rect>
     </g>
 

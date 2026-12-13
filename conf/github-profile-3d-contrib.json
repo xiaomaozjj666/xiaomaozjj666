@@ -4,16 +4,16 @@
     "fileName": "profile-3d-light.svg",
     "backgroundColor": "#ffffff",
     "foregroundColor": "#1f2328",
-    "strongColor": "#b45309",
-    "weakColor": "#6b7280",
-    "radarColor": "#b45309",
+    "strongColor": "#0969da",
+    "weakColor": "#57606a",
+    "radarColor": "#0969da",
     "growingAnimation": true,
     "contribColors": [
-      "#eef1f5",
-      "#efd5a6",
-      "#dea450",
-      "#c4771f",
-      "#92490a"
+      "#ebedf0",
+      "#b6e3ff",
+      "#54aeff",
+      "#1f6feb",
+      "#0a3069"
     ]
   },
   {
@@ -21,16 +21,16 @@
     "fileName": "profile-3d-dark.svg",
     "backgroundColor": "#0d1117",
     "foregroundColor": "#c9d1d9",
-    "strongColor": "#f2c95c",
-    "weakColor": "#8b949e",
-    "radarColor": "#e3b341",
+    "strongColor": "#79c0ff",
+    "weakColor": "#9ca7b4",
+    "radarColor": "#58a6ff",
     "growingAnimation": true,
     "contribColors": [
-      "#242a34",
-      "#6b5320",
-      "#9c7829",
-      "#d1a236",
-      "#f7d774"
+      "#1c232e",
+      "#123762",
+      "#1d5fa7",
+      "#4ea1ff",
+      "#9cd1ff"
     ]
   }
 ]
