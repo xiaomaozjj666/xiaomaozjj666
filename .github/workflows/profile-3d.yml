@@ -1,0 +1,46 @@
+name: Generate 3D Contribution Skyline
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/profile-3d.yml"
+      - "conf/github-profile-3d-contrib.json"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    name: generate-3d-contrib-skyline
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate animated dual-theme 3D isometric contribution SVGs
+        uses: yoshi389111/github-profile-3d-contrib@v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: conf/github-profile-3d-contrib.json
+
+      - name: Verify generated 3D SVG artifacts
+        run: |
+          ls -lh profile-3d-contrib/profile-3d-light.svg profile-3d-contrib/profile-3d-dark.svg
+          test -s profile-3d-contrib/profile-3d-light.svg
+          test -s profile-3d-contrib/profile-3d-dark.svg
+
+      - name: Push 3D SVGs to output-3d-contrib branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output-3d-contrib
+          build_dir: profile-3d-contrib
+          commit_message: "chore: update 3D contribution skyline SVGs"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

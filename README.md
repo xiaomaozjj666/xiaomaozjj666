@@ -1,89 +1,41 @@
 <div align="center">
-
-<!-- Dual-Theme Animated Hero Banner -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-  <img alt="Hi, I'm J — LLM Agent, A-Share Quant &amp; Security Audit" src="./assets/hero-light.svg" width="100%" />
-</picture>
-
-<br />
-
-<!-- Clickable Live Demo & Tech Stack Pills -->
-<p align="center">
-  <a href="https://jjz68.cn" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/LIVE%20DEMO-jjz68.cn%20%C2%B7%20Data%20Analysis%20Workbench-0EA5E9?style=for-the-badge" alt="Live Demo: jjz68.cn — Data Analysis Workbench" />
-  </a>
-  <a href="https://github.com/xiaomaozjj666?tab=repositories" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/Open%20Source-6%20Flagship%20Repos%20%C2%B7%20CI%206%2F6%20Green-10B981?style=for-the-badge&logo=githubactions&logoColor=white" alt="6 Flagship Open Source Repos" />
-  </a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/C%2B%2B17-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++17" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/React%2019-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
-  <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square" alt="LangGraph" />
-  <img src="https://img.shields.io/badge/MCP-Protocol-4F46E5?style=flat-square" alt="MCP" />
-  <img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-</p>
-
-<!-- Dual-Theme Live Engineering Terminal -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
-  <img alt="Live engineering snapshot terminal" src="./assets/terminal-light.svg" width="100%" />
-</picture>
-
-<br /><br />
-
-<!-- Dual-Theme Verified Engineering KPI Metrics -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.svg" />
-  <img alt="Verified Engineering Metrics: 12,800+ Automated Tests, 94.7%-99% Coverage, 5 Native Desktop Apps, 26/82 Security Gates" src="./assets/metrics-light.svg" width="100%" />
-</picture>
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+    <img alt="J (xiaomaozjj666) — LLM Agent Engineering · A-Share Quant · Security Systems" src="./assets/banner-light.svg" width="100%" />
+  </picture>
 </div>
 
 <br />
 
-<!-- Animated Wave Divider -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/wave-divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/wave-divider-light.svg" />
-  <img alt="" src="./assets/wave-divider-light.svg" width="100%" />
-</picture>
+你好，我是 **J**，专注 **LLM 应用工程化**、**A 股量化投研系统** 与 **采集/安全审计工具链**。日常开发以 **Python** 和 **TypeScript** 为主，**C / C++17** 为辅；在线数据分析工作台部署在 **[jjz68.cn ↗](https://jjz68.cn)**。
 
-## 关注方向
-
-你好，我是 **J**，专注 **LLM 应用工程化** 与 **A 股量化投研系统**。
-
-- **可核验的 LLM Agent 工程**：受控工具循环、确定性复算与哈希链存证、MCP 数据面与逆向工具、评测闸门与回归防线。
+- **可核验的 LLM Agent 工程**：受控工具循环、确定性复算与哈希链存证、MCP 数据面与评测回归门禁。
 - **全栈量化投研系统**：多专家协同研判、截面因子研究闭环、防过拟合回测（DSR / CSCV / Walk-Forward）、A 股实盘规则模拟盘。
 - **采集与安全审计工具链**：隐身 HTTP / 浏览器渲染 / 自适应解析、SSRF 纵深防护、OpenAI 兼容中转 API 的安全与质量审计。
 
-日常开发以 **Python** 和 **TypeScript** 为主，**C / C++17** 为辅；以下 6 个活跃开源项目均配备 **GitHub Actions 持续集成、覆盖率/质量门禁**，其中 5 个带界面项目均提供 **Windows 原生 WebView2 桌面程序**（无需黑框脚本与浏览器标签页）。
+以下 6 个活跃开源项目均配备 **GitHub Actions 持续集成与覆盖率/质量门禁**，其中 5 个带界面项目均提供 **Windows 原生 WebView2 桌面程序**。
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-24292f?style=flat&logo=python&logoColor=e6edf3" alt="Python" />
+  <img src="https://img.shields.io/badge/TypeScript-24292f?style=flat&logo=typescript&logoColor=e6edf3" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/C%2B%2B17-24292f?style=flat&logo=cplusplus&logoColor=e6edf3" alt="C++17" />
+  <img src="https://img.shields.io/badge/FastAPI-24292f?style=flat&logo=fastapi&logoColor=e6edf3" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/React%2019-24292f?style=flat&logo=react&logoColor=e6edf3" alt="React 19" />
+  <img src="https://img.shields.io/badge/LangGraph-24292f?style=flat" alt="LangGraph" />
+  <img src="https://img.shields.io/badge/MCP-24292f?style=flat" alt="MCP" />
+  <a href="https://jjz68.cn" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Live%20Workbench-jjz68.cn-b45309?style=flat" alt="Live Workbench jjz68.cn" /></a>
+</p>
+
+<br />
 
 <div align="center">
-
-<!-- GitHub Contribution Graph Snake (Auto-updated daily via Actions) -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaomaozjj666/xiaomaozjj666/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/xiaomaozjj666/xiaomaozjj666/output/github-contribution-grid-snake.svg" />
-  <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/xiaomaozjj666/xiaomaozjj666/output/github-contribution-grid-snake.svg" width="100%" />
-</picture>
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaomaozjj666/xiaomaozjj666/output-3d-contrib/profile-3d-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/xiaomaozjj666/xiaomaozjj666/output-3d-contrib/profile-3d-light.svg" />
+    <img alt="3D Isometric GitHub Contribution Skyline" src="https://raw.githubusercontent.com/xiaomaozjj666/xiaomaozjj666/output-3d-contrib/profile-3d-light.svg" width="100%" />
+  </picture>
 </div>
-
-<!-- Animated Wave Divider -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/wave-divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/wave-divider-light.svg" />
-  <img alt="" src="./assets/wave-divider-light.svg" width="100%" />
-</picture>
 
 ## 开源项目总览
 
@@ -185,13 +137,6 @@
   </tbody>
 </table>
 
-<!-- Animated Wave Divider -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/wave-divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/wave-divider-light.svg" />
-  <img alt="" src="./assets/wave-divider-light.svg" width="100%" />
-</picture>
-
 ## 精选项目界面实拍
 
 <details open>
@@ -259,13 +204,6 @@
 
 </details>
 
-<!-- Animated Wave Divider -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/wave-divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/wave-divider-light.svg" />
-  <img alt="" src="./assets/wave-divider-light.svg" width="100%" />
-</picture>
-
 ## Fork 与社区参与
 
 | 项目 | 说明 |
@@ -288,13 +226,10 @@
 
 <br />
 
-<!-- Dual-Theme Flowing Wave Footer -->
 <div align="center">
-  <a href="https://jjz68.cn" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
-      <img alt="Crafted with deterministic verification &amp; zero-trust evidence · jjz68.cn" src="./assets/footer-light.svg" width="100%" />
-    </picture>
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xiaomaozjj666/xiaomaozjj666/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/xiaomaozjj666/xiaomaozjj666/output/github-contribution-grid-snake.svg" />
+    <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/xiaomaozjj666/xiaomaozjj666/output/github-contribution-grid-snake.svg" width="100%" />
+  </picture>
 </div>
