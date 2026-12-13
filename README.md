@@ -72,7 +72,7 @@
         LLM 数据分析工作台：Plan-and-Execute + ReAct、结构感知工具输出压缩与多表 Schema/指标血缘图谱、即时列画像直方图、交互式只读 SQL 探索器、图表点击追问与智能建议、零依赖图表 HTML 自检与像素差防裁切门禁、沙箱 <code>Fix:</code> 自愈（二级求值 AST 加固与资源收口）、有据经营简报核验（Ed25519 账本）、MCP 数据面、Plotly + ECharts 双引擎
       </td>
       <td valign="top" width="28%">
-        <code>2219</code> 后端 + <code>590</code> 前端<br />
+        <code>2231</code> 后端 + <code>608</code> 前端<br />
         Live Demo · CLI · MCP<br />
         Docker · 原生桌面应用
       </td>
