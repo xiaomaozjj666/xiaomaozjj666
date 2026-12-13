@@ -434,11 +434,20 @@ def render_svg(theme: Theme) -> str:
 
     <!-- Signal filament gradient -->
     <linearGradient id="signal-grad" x1="36%" y1="0%" x2="98%" y2="0%">
-      <stop offset="0%" stop-color="{theme.accent_soft}" stop-opacity="0.08"/>
-      <stop offset="28%" stop-color="{theme.accent}" stop-opacity="0.95"/>
+      <stop offset="0%" stop-color="{theme.accent_soft}" stop-opacity="0.06"/>
+      <stop offset="28%" stop-color="{theme.accent}" stop-opacity="0.92"/>
       <stop offset="68%" stop-color="{theme.accent_bright}" stop-opacity="1.00"/>
       <stop offset="92%" stop-color="{theme.accent}" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="{theme.accent_soft}" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="{theme.accent_soft}" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <!-- Spatial envelope for the travelling light-packet so it glows strictly along the visible crest -->
+    <linearGradient id="packet-grad" gradientUnits="userSpaceOnUse" x1="600" y1="0" x2="1160" y2="0">
+      <stop offset="0%" stop-color="{theme.accent_bright}" stop-opacity="0"/>
+      <stop offset="22%" stop-color="{theme.accent_bright}" stop-opacity="0.78"/>
+      <stop offset="54%" stop-color="{theme.packet_stroke}" stop-opacity="1.00"/>
+      <stop offset="84%" stop-color="{theme.accent_bright}" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="{theme.accent_bright}" stop-opacity="0"/>
     </linearGradient>
 
     <!-- Crisp restrained glow solely for the living signal filament -->
@@ -489,10 +498,10 @@ def render_svg(theme: Theme) -> str:
       </path>
 
       <!-- Silky travelling optical light-packet gliding along the primary filament (exact 5.5s harmonic) -->
-      <path d="{sig_main_init}" fill="none" stroke="{theme.packet_stroke}" stroke-width="2.35" stroke-linecap="round" pathLength="100" stroke-dasharray="11 109" stroke-dashoffset="11" filter="url(#signal-glow)">
+      <path d="{sig_main_init}" fill="none" stroke="url(#packet-grad)" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="10 110" stroke-dashoffset="10" filter="url(#signal-glow)">
         <animate attributeName="d" values="{sig_main_anim}" dur="{LOOP_DUR}" repeatCount="indefinite"/>
-        <animate attributeName="stroke-dashoffset" values="11;-109" dur="{SUB_DUR}" repeatCount="indefinite"/>
-        <animate attributeName="stroke-opacity" values="0;0.90;1;0.90;0" keyTimes="0;0.14;0.5;0.86;1" dur="{SUB_DUR}" repeatCount="indefinite"/>
+        <animate attributeName="stroke-dashoffset" values="10;-110" dur="{SUB_DUR}" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values="0;0.92;1;0.92;0" keyTimes="0;0.18;0.55;0.88;1" dur="{SUB_DUR}" repeatCount="indefinite"/>
       </path>
 
       <!-- Architectural vertical plumb line from tracking node to reference datum -->
