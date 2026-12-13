@@ -45,7 +45,7 @@ FIRST_ROW_Y = 52.0
 ROW_PITCH = 38.0
 DOT_RADIUS = 3.0  # 6px circular dots
 
-MIN_DISPLAY_PCT = 0.1
+MIN_DISPLAY_PCT = 0.25  # Drop sub-0.9deg single-commit slivers (e.g. 1/514 = 0.19%)
 MAX_LANGUAGES = 4
 
 
@@ -462,11 +462,15 @@ def build_editorial_languages_group(
         },
     )
 
+    # Optically center the panel vertically inside the bottom-left void when
+    # fewer than MAX_LANGUAGES survive filtering (keeps >=72px top & >=52px bottom clearance).
+    panel_y = PANEL_Y + max(0, MAX_LANGUAGES - len(shares)) * (ROW_PITCH * 0.5)
+
     group = ET.Element(
         qname("g"),
         {
             "id": "editorial-languages",
-            "transform": f"translate({fmt(PANEL_X)}, {fmt(PANEL_Y)})",
+            "transform": f"translate({fmt(PANEL_X)}, {fmt(panel_y)})",
         },
     )
 
