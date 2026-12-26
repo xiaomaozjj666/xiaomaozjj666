@@ -57,7 +57,7 @@
         A 股全栈投研平台：多专家研判（多空证据计分卡与反转触发条件）、「今日」异动聚合、因子研究与声明式 <code>program.md</code> 自动研究闭环（预注册防前视与封存盲测）、外部金融频道信源接入、QuantStats Tearsheet 与块自助蒙特卡洛稳健性评级、Walk-Forward/PSR/DSR/CSCV 防过拟合回测、A 股精确分位涨跌停与双边过户费模拟盘、Webhook SSRF 防护、同构报告 Lint 与视觉门禁、SQLite 历史与 MCP
       </td>
       <td valign="top" width="28%">
-        <code>4174</code> 单测 · <code>25</code> E2E<br />
+        <code>4181</code> 单测 · <code>25</code> E2E<br />
         行覆盖 <code>94.7%</code><br />
         Web · 原生桌面应用
       </td>
@@ -101,7 +101,7 @@
         Scrapling 风格隐身爬虫库（PyPI <code>stealth-web-crawler</code>）：自适应选择器、TLS 指纹隐身、JS 渲染、封禁感知 SessionPool 与 AIMD 并发 Spider、统一 <code>channels</code> 站点适配器（雪球/公告/V2EX/B 站/GitHub/RSS）与 <code>doctor</code> 健康巡检、结构感知 AI 输出压缩、<code>fit_markdown</code>、<code>/v1/scrape</code> 与 <code>/v1/map</code>、JS 逆向与验证码、MCP、全入口 SSRF 防护与流式硬限额
       </td>
       <td valign="top" width="28%">
-        <code>4631</code> 测试 · PyPI<br />
+        <code>4665</code> 测试 · PyPI<br />
         在线文档站 · CLI · MCP<br />
         原生桌面应用
       </td>
